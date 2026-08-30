@@ -23,7 +23,7 @@ runs:
   steps:
     - name: Download Dependency Submission Tool
       env:
-        TAG: v0.1.1 # release-TAG
+        TAG: v0.1.2 # release-TAG
         REPO: erlef/rebar3-dependency-submission
         GITHUB_TOKEN: ${{ inputs.token }}
       run: |
@@ -37,7 +37,7 @@ runs:
 
     - name: Verify Dependency Submission Tool Provenance
       env:
-        TAG: v0.1.1 # release-TAG
+        TAG: v0.1.2 # release-TAG
         REPO: erlef/rebar3-dependency-submission
         GITHUB_TOKEN: ${{ inputs.token }}
       run: |
@@ -54,11 +54,11 @@ runs:
       working-directory: ${{ runner.temp }}
 
     - name: Install Erlang
-      uses: erlef/setup-beam@e6d7c94229049569db56a7ad5a540c051a010af9 # v1.20.4
+      uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
       with:
         # Try to keep consistent with ci.yaml and release.yaml
-        otp-version: 28.3.1
-        rebar3-version: 3.26.0
+        otp-version: 29.0.5
+        rebar3-version: 3.27.0
 
     - name: Run Dependency Submission
       run: |
